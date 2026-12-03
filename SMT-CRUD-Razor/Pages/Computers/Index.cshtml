@@ -1,0 +1,95 @@
+@page
+@model WorkstationInventory.Pages.Computers.IndexModel
+@{
+    ViewData["Title"] = "Workstations";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Workstation Inventory</h1>
+        <p class="text-muted small mb-0">Search across Brand, Model, Processor, or deployment status.</p>
+    </div>
+    <a class="btn btn-info fw-semibold" asp-page="Create">
+        <i class="bi bi-plus-circle me-1"></i>Register Workstation
+    </a>
+</div>
+
+<form method="get" class="card card-body border-0 shadow-sm mb-4">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-6">
+            <input type="text" class="form-control" name="SearchTerm" value="@Model.SearchTerm" placeholder="Search Brand, Model, CPU..." />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="StatusFilter">
+                <option value="">All Statuses</option>
+                <option value="In Stock" selected="@(Model.StatusFilter == "In Stock")">In Stock</option>
+                <option value="In Use" selected="@(Model.StatusFilter == "In Use")">In Use</option>
+                <option value="Maintenance" selected="@(Model.StatusFilter == "Maintenance")">Maintenance</option>
+                <option value="Retired" selected="@(Model.StatusFilter == "Retired")">Retired</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark flex-grow-1">Filter</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Computers.Any())
+{
+    <div class="card border-0 shadow-sm p-5 text-center text-muted">
+        <p class="mb-2">No workstations match your filter criteria.</p>
+        <a asp-page="Create" class="btn btn-sm btn-outline-dark">Add your first workstation</a>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Brand &amp; Model</th>
+                        <th>CPU</th>
+                        <th>Memory / Storage</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Computers)
+                    {
+                        var badgeClass = item.Status switch
+                        {
+                            "In Stock" => "text-bg-success",
+                            "In Use" => "text-bg-primary",
+                            "Maintenance" => "text-bg-warning",
+                            _ => "text-bg-secondary"
+                        };
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@item.Brand @item.Model</div>
+                                <div class="small text-muted">ID #@item.Id</div>
+                            </td>
+                            <td class="small">@(item.Processor ?? "-")</td>
+                            <td class="small">
+                                <div>@(item.Ram ?? "-")</div>
+                                <div class="text-muted">@(item.Storage ?? "-")</div>
+                            </td>
+                            <td class="fw-semibold">@(item.Price?.ToString("C") ?? "-")</td>
+                            <td><span class="badge @badgeClass spec-badge">@(item.Status ?? "Unassigned")</span></td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@item.Id">Details</a>
+                                    <a class="btn btn-outline-primary" asp-page="Edit" asp-route-id="@item.Id">Edit</a>
+                                    <a class="btn btn-outline-danger" asp-page="Delete" asp-route-id="@item.Id">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

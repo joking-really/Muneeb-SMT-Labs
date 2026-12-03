@@ -1,0 +1,72 @@
+-- Reference Microsoft SQL Server DDL for Axovion Commerce PMS
+IF OBJECT_ID('dbo.Users', 'U') IS NULL
+CREATE TABLE dbo.Users (
+    UserId INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(120) NOT NULL,
+    Email NVARCHAR(160) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(256) NOT NULL,
+    Role NVARCHAR(40) NOT NULL DEFAULT 'Customer',
+    Address NVARCHAR(250) NULL,
+    City NVARCHAR(100) NULL,
+    PostalCode NVARCHAR(20) NULL,
+    Phone NVARCHAR(30) NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+
+IF OBJECT_ID('dbo.Categories', 'U') IS NULL
+CREATE TABLE dbo.Categories (
+    CategoryId INT IDENTITY(1,1) PRIMARY KEY,
+    CategoryName NVARCHAR(100) NOT NULL UNIQUE,
+    Description NVARCHAR(250) NULL,
+    ColorBadge NVARCHAR(30) NOT NULL DEFAULT 'primary'
+);
+
+IF OBJECT_ID('dbo.Products', 'U') IS NULL
+CREATE TABLE dbo.Products (
+    ProductId INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(150) NOT NULL,
+    CategoryId INT NOT NULL FOREIGN KEY REFERENCES dbo.Categories(CategoryId),
+    Price DECIMAL(18,2) NOT NULL,
+    StockQuantity INT NOT NULL,
+    Description NVARCHAR(2000) NULL,
+    ImageUrl NVARCHAR(400) NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    UpdatedAt DATETIME2 NULL
+);
+
+IF OBJECT_ID('dbo.CartItems', 'U') IS NULL
+CREATE TABLE dbo.CartItems (
+    CartItemId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL FOREIGN KEY REFERENCES dbo.Users(UserId) ON DELETE CASCADE,
+    ProductId INT NOT NULL FOREIGN KEY REFERENCES dbo.Products(ProductId) ON DELETE CASCADE,
+    Quantity INT NOT NULL DEFAULT 1
+);
+
+IF OBJECT_ID('dbo.Orders', 'U') IS NULL
+CREATE TABLE dbo.Orders (
+    OrderId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL FOREIGN KEY REFERENCES dbo.Users(UserId),
+    CustomerName NVARCHAR(120) NOT NULL,
+    CustomerEmail NVARCHAR(160) NOT NULL,
+    OrderDate DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    TotalAmount DECIMAL(18,2) NOT NULL,
+    Status NVARCHAR(40) NOT NULL DEFAULT 'Pending',
+    PaymentMethod NVARCHAR(60) NOT NULL,
+    ShippingAddress NVARCHAR(250) NOT NULL,
+    City NVARCHAR(100) NOT NULL,
+    PostalCode NVARCHAR(20) NULL,
+    Phone NVARCHAR(30) NOT NULL,
+    Notes NVARCHAR(500) NULL
+);
+
+IF OBJECT_ID('dbo.OrderItems', 'U') IS NULL
+CREATE TABLE dbo.OrderItems (
+    OrderItemId INT IDENTITY(1,1) PRIMARY KEY,
+    OrderId INT NOT NULL FOREIGN KEY REFERENCES dbo.Orders(OrderId) ON DELETE CASCADE,
+    ProductId INT NOT NULL FOREIGN KEY REFERENCES dbo.Products(ProductId),
+    ProductName NVARCHAR(150) NOT NULL,
+    UnitPrice DECIMAL(18,2) NOT NULL,
+    Quantity INT NOT NULL,
+    SubTotal DECIMAL(18,2) NOT NULL,
+    ImageUrl NVARCHAR(400) NULL
+);

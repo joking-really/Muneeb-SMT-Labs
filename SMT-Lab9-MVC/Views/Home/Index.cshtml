@@ -1,0 +1,56 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Storefront";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+}
+
+<section class="p-4 p-md-5 rounded-4 bg-dark text-white mb-4 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge text-bg-danger mb-2">Lab 9 &middot; ASP.NET Core MVC + SQLite</span>
+            <h1 class="display-6 fw-bold mb-2">Axovion Hardware Store</h1>
+            <p class="text-light opacity-75 mb-4">
+                Full-stack MVC product catalog featuring parameterized SQLite storage, automated schema seeding, and validated product image uploads.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-accent px-4" asp-controller="Products" asp-action="Index">Open Catalog</a>
+                <a class="btn btn-outline-light px-4" asp-controller="Products" asp-action="Create">Add Product</a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="p-3 rounded-3 bg-white bg-opacity-10 border border-light border-opacity-10">
+                <div class="small text-uppercase opacity-75">Live Inventory Snapshot</div>
+                <div class="fs-3 fw-bold mt-1">@ViewBag.TotalProducts Products</div>
+                <div class="small opacity-75">@ViewBag.TotalUnits units across @categories.Count categories</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h2 class="h5 fw-bold mb-3">Featured Catalog Items</h2>
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm p-3 d-flex flex-column justify-content-between">
+                <div>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="@item.Name" class="product-thumb mb-3" />
+                    }
+                    else
+                    {
+                        <div class="product-thumb-placeholder mb-3">@item.Category</div>
+                    }
+                    <span class="badge text-bg-light border mb-1">@item.Category</span>
+                    <h3 class="h6 fw-bold mb-1">@item.Name</h3>
+                    <p class="small text-muted mb-2">@item.Description</p>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <strong class="text-success">@item.Price.ToString("C")</strong>
+                    <a class="btn btn-sm btn-outline-dark" asp-controller="Products" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

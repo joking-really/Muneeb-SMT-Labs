@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#134e4a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="url(#shine)"/>
+  <rect x="28" y="24" width="136" height="28" rx="14" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <text x="96" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#2dd4bf">THUNDERBOLT 4</text>
+  <rect x="140" y="165" width="360" height="90" rx="16" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/>
+          <rect x="172" y="198" width="42" height="22" rx="4" fill="#2dd4bf"/>
+          <rect x="234" y="198" width="42" height="22" rx="4" fill="#334155" stroke="#2dd4bf"/>
+          <rect x="296" y="198" width="42" height="22" rx="4" fill="#334155" stroke="#2dd4bf"/>
+          <circle cx="385" cy="209" r="12" fill="#2dd4bf" fill-opacity="0.3" stroke="#2dd4bf"/>
+          <circle cx="445" cy="209" r="10" fill="#2dd4bf"/>
+  <text x="320" y="385" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Axovion Studio Dock</text>
+</svg>

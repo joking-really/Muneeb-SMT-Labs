@@ -1,0 +1,65 @@
+@page
+@model AxovionPMS.Pages.Account.RegisterModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="auth-dark-card p-4 p-md-5 shadow-lg">
+            <h1 class="h4 fw-bold mb-1">Create Axovion PMS Account</h1>
+            <p class="small text-secondary mb-4">Customer by default, or enter an optional <code>SECRET-CODE</code> (`ANYONEUSEIT`) for Admin access.</p>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger py-2 small">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Input.FullName" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.FullName" class="form-control" />
+                        <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.Email" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.Email" class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.Password" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.Password" class="form-control" type="password" />
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.SecretCode" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.SecretCode" class="form-control" placeholder="Optional Admin code" />
+                    </div>
+                    <div class="col-md-12">
+                        <label asp-for="Input.Address" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.Address" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.City" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.City" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.Phone" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.Phone" class="form-control" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-danger w-100 fw-semibold py-2 mt-4">Create Account</button>
+            </form>
+
+            <div class="mt-3 text-center small">
+                <a asp-page="/Account/Login" class="text-info text-decoration-none">Already have an account? Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,42 @@
+@page
+@model AxovionPMS.Pages.Admin.OrdersModel
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<h1 class="h3 fw-bold mb-3">Customer Orders Queue</h1>
+
+@if (!Model.Orders.Any())
+{
+    <div class="card border-0 shadow-sm p-4 text-muted small">No customer orders placed yet.</div>
+}
+else
+{
+    <div class="space-y-3">
+        @foreach (var o in Model.Orders)
+        {
+            <div class="card border-0 shadow-sm p-4 mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                        <strong>Order #@o.OrderId</strong> &middot; @o.CustomerName (@o.CustomerEmail)
+                        <div class="small text-muted">@o.ShippingAddress, @o.City &middot; @o.PaymentMethod &middot; @o.Phone</div>
+                    </div>
+                    <form method="post" asp-page-handler="UpdateStatus" class="d-flex gap-2 align-items-center">
+                        <input type="hidden" name="orderId" value="@o.OrderId" />
+                        <select name="status" class="form-select form-select-sm">
+                            @foreach (var st in new[] { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" })
+                            {
+                                <option value="@st" selected="@(o.Status == st)">@st</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-dark">Update</button>
+                    </form>
+                </div>
+                <div class="small text-muted">
+                    Items: @string.Join(", ", o.Items.Select(i => $"{i.ProductName} x{i.Quantity}"))
+                    &mdash; <strong>Total: @o.TotalAmount.ToString("C")</strong>
+                </div>
+            </div>
+        }
+    </div>
+}

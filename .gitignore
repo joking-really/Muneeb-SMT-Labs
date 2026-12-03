@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.db
+*.db-shm
+*.db-wal
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+App_Data/*.db
+wwwroot/uploads/products/*
+!wwwroot/uploads/products/.gitkeep

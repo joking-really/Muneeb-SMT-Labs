@@ -1,0 +1,57 @@
+@page
+@model AxovionPMS.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Admin &amp; Inventory Dashboard</h1>
+        <p class="text-muted small mb-0">Live ADO.NET metrics across products, categories, stock alerts, and orders.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-danger btn-sm" asp-page="/Products/Create">+ New Product</a>
+        <a class="btn btn-outline-dark btn-sm" asp-page="/Admin/Orders">Manage Orders</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Products</div><div class="fs-3 fw-bold">@Model.Stats.TotalProducts</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3"><div class="small text-muted">Categories</div><div class="fs-3 fw-bold">@Model.Stats.TotalCategories</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3"><div class="small text-muted">Healthy Stock (&gt;5)</div><div class="fs-3 fw-bold text-success">@Model.Stats.InStockCount</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3"><div class="small text-muted">Low Stock / Orders</div><div class="fs-3 fw-bold text-warning">@Model.Stats.LowStockCount <span class="fs-6 text-dark">/ @Model.Stats.TotalOrders orders</span></div></div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <h2 class="h6 fw-bold mb-3">Recently Added Products</h2>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="table-light">
+                <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.RecentProducts)
+                {
+                    <tr>
+                        <td class="fw-semibold">@p.Name</td>
+                        <td><span class="badge text-bg-light border">@p.CategoryName</span></td>
+                        <td>@p.Price.ToString("C")</td>
+                        <td>@p.StockQuantity</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-page="/Products/Details" asp-route-id="@p.ProductId">Details</a>
+                            <a class="btn btn-sm btn-outline-primary" asp-page="/Products/Edit" asp-route-id="@p.ProductId">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

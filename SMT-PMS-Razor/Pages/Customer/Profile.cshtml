@@ -1,0 +1,32 @@
+@page
+@model AxovionPMS.Pages.Customer.ProfileModel
+@{
+    ViewData["Title"] = "Shipping Profile";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h1 class="h4 fw-bold mb-3">Saved Shipping Profile</h1>
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Input.FullName" class="form-label small fw-semibold"></label>
+                    <input asp-for="Input.FullName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Address" class="form-label small fw-semibold"></label>
+                    <input asp-for="Input.Address" class="form-control" />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label asp-for="Input.City" class="form-label small fw-semibold"></label><input asp-for="Input.City" class="form-control" /></div>
+                    <div class="col-6"><label asp-for="Input.PostalCode" class="form-label small fw-semibold"></label><input asp-for="Input.PostalCode" class="form-control" /></div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Phone" class="form-label small fw-semibold"></label>
+                    <input asp-for="Input.Phone" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-dark px-4">Save Profile</button>
+            </form>
+        </div>
+    </div>
+</div>

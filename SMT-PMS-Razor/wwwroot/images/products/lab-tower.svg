@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="url(#shine)"/>
+  <rect x="28" y="24" width="136" height="28" rx="14" fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="96" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#60a5fa">DESKTOP NODE</text>
+  <rect x="235" y="82" width="170" height="252" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+          <line x1="260" y1="115" x2="380" y2="115" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+          <line x1="260" y1="135" x2="380" y2="135" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <line x1="260" y1="155" x2="380" y2="155" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="320" cy="242" r="42" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+          <circle cx="320" cy="242" r="14" fill="#60a5fa"/>
+  <text x="320" y="385" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Axovion Compute Tower</text>
+</svg>

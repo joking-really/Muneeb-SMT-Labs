@@ -1,0 +1,55 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<div class="p-4 p-md-5 mb-4 rounded-4 bg-dark text-white shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-info text-dark mb-2">Lab 1 &middot; Razor Pages + SQLite</span>
+            <h1 class="display-6 fw-bold mb-2">ApexWorkstations Asset Registry</h1>
+            <p class="lead text-light opacity-75 mb-3">
+                Track engineering laptops, lab towers, hardware specs, pricing, and maintenance state in one clean embedded SQLite ledger.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-info fw-semibold px-4" asp-page="/Computers/Index">Browse Inventory</a>
+                <a class="btn btn-outline-light px-4" asp-page="/Computers/Create">Register Workstation</a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="p-3 rounded-3 bg-white bg-opacity-10 border border-light border-opacity-10 text-start">
+                <div class="small text-uppercase text-info fw-semibold">Total Asset Valuation</div>
+                <div class="fs-2 fw-bold mt-1">@Model.TotalValue.ToString("C")</div>
+                <div class="small text-light opacity-75">Across @Model.Total recorded systems</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <div class="kpi-card p-3 h-100">
+            <div class="text-muted small fw-semibold">Total Workstations</div>
+            <div class="fs-3 fw-bold mt-1">@Model.Total</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="kpi-card p-3 h-100">
+            <div class="text-muted small fw-semibold">In Stock</div>
+            <div class="fs-3 fw-bold text-success mt-1">@Model.InStock</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="kpi-card p-3 h-100">
+            <div class="text-muted small fw-semibold">Assigned / In Use</div>
+            <div class="fs-3 fw-bold text-primary mt-1">@Model.InUse</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="kpi-card p-3 h-100">
+            <div class="text-muted small fw-semibold">In Maintenance</div>
+            <div class="fs-3 fw-bold text-warning mt-1">@Model.Maintenance</div>
+        </div>
+    </div>
+</div>

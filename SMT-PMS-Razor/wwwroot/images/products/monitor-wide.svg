@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="url(#shine)"/>
+  <rect x="28" y="24" width="136" height="28" rx="14" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="96" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#38bdf8">ULTRAWIDE</text>
+  <path d="M110 112 Q320 132 530 112 L530 278 Q320 296 110 278 Z" fill="#020617" stroke="#38bdf8" stroke-width="3"/>
+          <line x1="320" y1="128" x2="320" y2="282" stroke="#38bdf8" stroke-dasharray="6 6" stroke-opacity="0.55"/>
+          <rect x="302" y="286" width="36" height="32" fill="#475569"/>
+          <rect x="235" y="316" width="170" height="12" rx="6" fill="#64748b"/>
+  <text x="320" y="385" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Axovion 38" Curved Dual</text>
+</svg>

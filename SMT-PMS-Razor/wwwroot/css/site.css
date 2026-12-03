@@ -1,0 +1,46 @@
+body {
+    background-color: #f4f6f9;
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.pms-nav {
+    background-color: #0b0e12;
+}
+
+.auth-dark-body {
+    background: radial-gradient(circle at top left, #171e2b 0%, #0b0e12 65%);
+    color: #f1f5f9;
+}
+
+.auth-dark-card {
+    background-color: #111622;
+    border: 1px solid #263043;
+    border-radius: 1rem;
+    color: #f1f5f9;
+}
+
+.auth-dark-card .form-control {
+    background-color: #0b0e12;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+.auth-dark-card .form-control::placeholder {
+    color: #64748b;
+}
+
+.pms-card-img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background-color: #0b0e12;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+}

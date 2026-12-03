@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h1 class="h4 fw-bold mb-3">Add Product to Store</h1>
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <partial name="_ProductForm" model="Model" />
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-accent px-4">Create Product</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

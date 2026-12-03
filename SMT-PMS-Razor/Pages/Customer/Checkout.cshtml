@@ -1,0 +1,71 @@
+@page
+@model AxovionPMS.Pages.Customer.CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="h3 fw-bold mb-4">Checkout</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h2 class="h6 fw-bold mb-3">Delivery &amp; Payment</h2>
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Input.CustomerName" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.CustomerName" class="form-control" />
+                        <span asp-validation-for="Input.CustomerName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.Phone" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.Phone" class="form-control" />
+                        <span asp-validation-for="Input.Phone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Input.ShippingAddress" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.ShippingAddress" class="form-control" />
+                        <span asp-validation-for="Input.ShippingAddress" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.City" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.City" class="form-control" />
+                        <span asp-validation-for="Input.City" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.PostalCode" class="form-label small fw-semibold"></label>
+                        <input asp-for="Input.PostalCode" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Input.PaymentMethod" class="form-label small fw-semibold">Payment Method</label>
+                        <select asp-for="Input.PaymentMethod" class="form-select">
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="EasyPaisa / JazzCash">EasyPaisa / JazzCash</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-danger px-4 mt-4">Place Order (@Model.Total.ToString("C"))</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h2 class="h6 fw-bold mb-3">Order Summary</h2>
+            <ul class="list-group list-group-flush small mb-3">
+                @foreach (var item in Model.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>@item.ProductName x @item.Quantity</span>
+                        <strong>@item.SubTotal.ToString("C")</strong>
+                    </li>
+                }
+            </ul>
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span class="text-success">@Model.Total.ToString("C")</span>
+            </div>
+        </div>
+    </div>
+</div>

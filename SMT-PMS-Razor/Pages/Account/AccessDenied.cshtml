@@ -1,0 +1,13 @@
+@page
+@model AxovionPMS.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+<div class="card border-danger p-4 shadow-sm">
+    <h1 class="h4 fw-bold text-danger">Access Denied</h1>
+    <p class="small text-muted mb-3">Your account role does not have permission to view this administrative page.</p>
+    <div>
+        <a asp-page="/Customer/Index" class="btn btn-dark btn-sm">Go to Storefront</a>
+        <a asp-page="/Account/Login" class="btn btn-outline-secondary btn-sm">Switch Account</a>
+    </div>
+</div>

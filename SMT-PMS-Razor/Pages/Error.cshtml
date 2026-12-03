@@ -1,0 +1,6 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="alert alert-danger">An unexpected error occurred. Request ID: <code>@Model.RequestId</code></div>

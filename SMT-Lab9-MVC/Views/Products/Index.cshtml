@@ -1,0 +1,70 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    string? selectedCategory = ViewBag.SelectedCategory as string;
+    string? search = ViewBag.Search as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Products Catalog</h1>
+        <p class="text-muted small mb-0">SQLite-persisted items with image uploads and server-side validation.</p>
+    </div>
+    <a class="btn btn-accent px-3" asp-action="Create">+ Add New Product</a>
+</div>
+
+<form method="get" class="card card-body border-0 shadow-sm mb-4">
+    <div class="row g-2">
+        <div class="col-md-6">
+            <input class="form-control" name="search" value="@search" placeholder="Search product name or description..." />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="category">
+                <option value="">All Categories</option>
+                @foreach (var c in categories)
+                {
+                    <option value="@c" selected="@(selectedCategory == c)">@c</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark flex-grow-1">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm p-3 d-flex flex-column justify-content-between">
+                <div>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="@item.Name" class="product-thumb mb-3" />
+                    }
+                    else
+                    {
+                        <div class="product-thumb-placeholder mb-3">@item.Category</div>
+                    }
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <span class="badge text-bg-light border">@item.Category</span>
+                        <span class="small text-muted">Stock: @item.Stock</span>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">@item.Name</h2>
+                    <p class="small text-muted mb-3">@item.Description</p>
+                </div>
+                <div>
+                    <div class="fs-5 fw-bold text-dark mb-2">@item.Price.ToString("C")</div>
+                    <div class="btn-group btn-group-sm w-100">
+                        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                        <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

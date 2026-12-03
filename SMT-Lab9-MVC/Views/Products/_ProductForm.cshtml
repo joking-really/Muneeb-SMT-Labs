@@ -1,0 +1,35 @@
+@model Product
+
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+<div class="row g-3">
+    <div class="col-md-7">
+        <label asp-for="Name" class="form-label small fw-semibold"></label>
+        <input asp-for="Name" class="form-control" placeholder="e.g. Axovion Creator Book 15" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="col-md-5">
+        <label asp-for="Category" class="form-label small fw-semibold"></label>
+        <input asp-for="Category" class="form-control" placeholder="e.g. Laptops" />
+        <span asp-validation-for="Category" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label small fw-semibold"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Price" class="form-label small fw-semibold"></label>
+        <input asp-for="Price" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Stock" class="form-label small fw-semibold"></label>
+        <input asp-for="Stock" class="form-control" type="number" />
+        <span asp-validation-for="Stock" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label class="form-label small fw-semibold" for="image">Product Image (Optional · JPG/PNG/GIF/WEBP max 5 MB)</label>
+        <input type="file" name="image" id="image" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+        <span class="text-danger small">@Html.ValidationMessage("image")</span>
+    </div>
+</div>

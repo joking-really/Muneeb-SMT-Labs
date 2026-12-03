@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model AxovionPMS.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = $"Delete {Model.Product.Name}";
+}
+
+<div class="card border-danger p-4 shadow-sm">
+    <h1 class="h4 fw-bold text-danger">Delete Product #@Model.Product.ProductId</h1>
+    <p class="small text-muted">Confirm permanent removal of <strong>@Model.Product.Name</strong> (@Model.Product.Price.ToString("C")).</p>
+    <form method="post" class="d-flex gap-2">
+        <input type="hidden" asp-for="Product.ProductId" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

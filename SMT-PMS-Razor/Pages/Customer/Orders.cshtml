@@ -1,0 +1,29 @@
+@page
+@model AxovionPMS.Pages.Customer.OrdersModel
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<h1 class="h3 fw-bold mb-4">My Orders</h1>
+
+@if (!Model.Orders.Any())
+{
+    <div class="card border-0 shadow-sm p-4 text-muted small">You have not placed any orders yet.</div>
+}
+else
+{
+    @foreach (var o in Model.Orders)
+    {
+        <div class="card border-0 shadow-sm p-4 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong>Order #@o.OrderId</strong>
+                <span class="badge text-bg-info">@o.Status</span>
+            </div>
+            <div class="small text-muted mb-2">@o.OrderDate.ToString("u") &middot; @o.ShippingAddress, @o.City &middot; @o.PaymentMethod</div>
+            <div class="small">
+                @string.Join(", ", o.Items.Select(i => $"{i.ProductName} x{i.Quantity}"))
+                <strong class="ms-2 text-success">@o.TotalAmount.ToString("C")</strong>
+            </div>
+        </div>
+    }
+}

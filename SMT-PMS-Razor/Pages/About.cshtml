@@ -1,0 +1,34 @@
+@page
+@model AboutModel
+@{
+    ViewData["Title"] = "Architecture";
+}
+
+<div class="card border-0 shadow-sm p-4 mb-4">
+    <span class="badge text-bg-danger align-self-start mb-2">System Architecture</span>
+    <h1 class="h3 fw-bold">Axovion Commerce PMS &mdash; ADO.NET + Repository Pattern</h1>
+    <p class="text-muted small mb-0">
+        Designed and implemented by Muneeb Ur Rehman using ASP.NET Core 8.0 Razor Pages, cookie-based claim policies, PBKDF2-SHA256 credential storage, and atomic order transactions.
+    </p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <h2 class="h6 fw-bold text-primary">1. Data &amp; Factory Layer</h2>
+            <p class="small text-muted mb-0"><code>IDbConnectionFactory</code> abstracts parameterized ADO.NET connections cleanly between SQLite and Microsoft SQL Server.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <h2 class="h6 fw-bold text-success">2. Repository Pattern</h2>
+            <p class="small text-muted mb-0">Explicit contracts (<code>IProductRepository</code>, <code>IOrderRepository</code>, <code>ICartRepository</code>) isolate SQL and enforce atomic checkout stock locks inside <code>DbTransaction</code>.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <h2 class="h6 fw-bold text-danger">3. Security &amp; Roles</h2>
+            <p class="small text-muted mb-0">16-byte salted PBKDF2-SHA256 hashes, HttpOnly cookies, role policies (`Admin`, `Stock Manager`, `Customer`), and optional `SECRET-CODE` elevation.</p>
+        </div>
+    </div>
+</div>

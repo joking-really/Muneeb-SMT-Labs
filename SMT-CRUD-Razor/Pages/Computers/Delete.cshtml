@@ -1,0 +1,31 @@
+@page "{id:int}"
+@model WorkstationInventory.Pages.Computers.DeleteModel
+@{
+    ViewData["Title"] = "Delete Workstation";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger shadow-sm p-4">
+            <h1 class="h4 fw-bold text-danger mb-2">Confirm Deletion</h1>
+            <p class="text-muted small mb-3">Are you sure you want to remove this workstation from inventory?</p>
+
+            <dl class="row small mb-4">
+                <dt class="col-sm-4 text-muted">Brand &amp; Model</dt>
+                <dd class="col-sm-8 fw-semibold">@Model.Computer.Brand @Model.Computer.Model</dd>
+                <dt class="col-sm-4 text-muted">Processor</dt>
+                <dd class="col-sm-8">@(Model.Computer.Processor ?? "-")</dd>
+                <dt class="col-sm-4 text-muted">RAM / Storage</dt>
+                <dd class="col-sm-8">@(Model.Computer.Ram ?? "-") / @(Model.Computer.Storage ?? "-")</dd>
+                <dt class="col-sm-4 text-muted">Status</dt>
+                <dd class="col-sm-8">@(Model.Computer.Status ?? "-")</dd>
+            </dl>
+
+            <form method="post" class="d-flex gap-2">
+                <input type="hidden" asp-for="Computer.Id" />
+                <button type="submit" class="btn btn-danger px-4">Delete Permanently</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

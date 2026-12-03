@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model WorkstationInventory.Pages.Computers.DetailsModel
+@{
+    ViewData["Title"] = $"{Model.Computer.Brand} {Model.Computer.Model}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="badge text-bg-dark mb-1">Asset #@Model.Computer.Id</span>
+                    <h1 class="h4 fw-bold mb-0">@Model.Computer.Brand @Model.Computer.Model</h1>
+                </div>
+                <span class="badge text-bg-info">@(Model.Computer.Status ?? "Unassigned")</span>
+            </div>
+
+            <dl class="row g-2 mb-4 small">
+                <dt class="col-sm-4 text-muted">Processor (CPU)</dt>
+                <dd class="col-sm-8 fw-semibold">@(Model.Computer.Processor ?? "Not specified")</dd>
+
+                <dt class="col-sm-4 text-muted">Memory (RAM)</dt>
+                <dd class="col-sm-8 fw-semibold">@(Model.Computer.Ram ?? "Not specified")</dd>
+
+                <dt class="col-sm-4 text-muted">Storage</dt>
+                <dd class="col-sm-8 fw-semibold">@(Model.Computer.Storage ?? "Not specified")</dd>
+
+                <dt class="col-sm-4 text-muted">Valuation</dt>
+                <dd class="col-sm-8 fw-semibold text-success">@(Model.Computer.Price?.ToString("C") ?? "-")</dd>
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-page="Edit" asp-route-id="@Model.Computer.Id" class="btn btn-primary">Edit Specs</a>
+                <a asp-page="Delete" asp-route-id="@Model.Computer.Id" class="btn btn-outline-danger">Delete</a>
+                <a asp-page="Index" class="btn btn-outline-secondary ms-auto">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

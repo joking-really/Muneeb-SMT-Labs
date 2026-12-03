@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model AxovionPMS.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="card border-0 shadow-sm p-4">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-4"><img src="@(Model.Product.ImageUrl ?? "/images/products/default-product.svg")" alt="@Model.Product.Name" class="pms-card-img" /></div>
+        <div class="col-md-8">
+            <span class="badge text-bg-dark mb-2">@Model.Product.CategoryName</span>
+            <h1 class="h4 fw-bold">@Model.Product.Name</h1>
+            <p class="small text-muted">@Model.Product.Description</p>
+            <div class="d-flex gap-4 my-3">
+                <div><span class="small text-muted d-block">Price</span><strong>@Model.Product.Price.ToString("C")</strong></div>
+                <div><span class="small text-muted d-block">Stock</span><strong>@Model.Product.StockQuantity</strong></div>
+            </div>
+            <a asp-page="Edit" asp-route-id="@Model.Product.ProductId" class="btn btn-primary btn-sm">Edit</a>
+            <a asp-page="Index" class="btn btn-outline-secondary btn-sm">Back to List</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+@page
+@model AxovionPMS.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h1 class="h3 fw-bold mb-4">Product Categories</h1>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4">
+            <h2 class="h6 fw-bold mb-3">Create Category</h2>
+            <form method="post" asp-page-handler="Create">
+                <div class="mb-3">
+                    <label asp-for="NewCategory.CategoryName" class="form-label small fw-semibold"></label>
+                    <input asp-for="NewCategory.CategoryName" class="form-control" />
+                    <span asp-validation-for="NewCategory.CategoryName" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NewCategory.Description" class="form-label small fw-semibold"></label>
+                    <input asp-for="NewCategory.Description" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NewCategory.ColorBadge" class="form-label small fw-semibold"></label>
+                    <select asp-for="NewCategory.ColorBadge" class="form-select">
+                        <option value="primary">Primary Blue</option>
+                        <option value="dark">Dark Slate</option>
+                        <option value="danger">Red Accent</option>
+                        <option value="success">Green</option>
+                        <option value="info">Cyan</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-dark w-100">Add Category</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr><th>Name</th><th>Description</th><th>Products</th><th class="text-end">Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.Categories)
+                        {
+                            <tr>
+                                <td><span class="badge text-bg-@c.ColorBadge">@c.CategoryName</span></td>
+                                <td class="text-muted">@(c.Description ?? "-")</td>
+                                <td>@c.ProductCount</td>
+                                <td class="text-end">
+                                    <form method="post" asp-page-handler="Delete" class="d-inline">
+                                        <input type="hidden" name="id" value="@c.CategoryId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
